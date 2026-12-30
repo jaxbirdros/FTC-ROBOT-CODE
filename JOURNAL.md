@@ -18,7 +18,8 @@ What we changed on the robot, in the code and in the 3D-printed parts. Newest en
 
 | Thing | Now | Status |
 |---|---|---|
-| Robot code | Screen says `Code version: Dec 29 GATE` | NOT TESTED |
+| Robot code | Screen says `Code version: Dec 30 FAST DRIVE` | NOT TESTED |
+| Top drive speed | 100% (was 80%) | NOT TESTED |
 | 4 ft shot | 0.50 power | TESTED Dec 19, hits the HIVE |
 | Other distances (1, 2, 3, 5, 6 ft) | Spaced 0.06 power apart around the 4 ft setting | NOT TESTED |
 | Anti-stall start (press A) | In the code | NOT TESTED |
@@ -37,6 +38,14 @@ What we changed on the robot, in the code and in the 3D-printed parts. Newest en
 ---
 
 ## Dec 29, 2026
+
+### `Dec 30 FAST DRIVE` code (code)
+- Top drive speed raised from 80% to 100%, because we want the robot to drive faster. That is up to 25% faster.
+- Slow mode (left bumper) stays at the same real speed as before. Its number changed from 0.4 to 0.32 because it is no longer multiplied by the 80% cap.
+- The autos and the shooter didn't change.
+- If the robot is too hard to control, lower `MAX_DRIVE_SPEED` in `MainTeleOp.java`.
+- The version name says Dec 30, but it was made on the evening of Dec 29.
+- Status: NOT TESTED on the robot. It compiles.
 
 ### Code and journal moved to GitHub (code)
 - This repository now holds the robot code. The first upload is the `Dec 29 GATE` version, with no changes to the `.java` files.
