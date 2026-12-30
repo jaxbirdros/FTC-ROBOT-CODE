@@ -24,7 +24,8 @@ What we changed on the robot, in the code and in the 3D-printed parts. Newest en
 | Other distances (1, 2, 3, 5, 6 ft) | Spaced 0.06 power apart around the 4 ft setting | NOT TESTED |
 | Anti-stall start (press A) | In the code | NOT TESTED |
 | Auto Right / Auto Left | Turn 90 degrees, drive straight, park | NOT TESTED |
-| Shooter hood v3 | Two parts, started printing Dec 29 | NOT TESTED |
+| Shooter hood v3 | Printed. Too narrow, and squeezed the pollen at the bottom | Replaced by v4 |
+| Shooter hood v4 | Files are ready, not printed yet | NOT TESTED |
 | Servo gate | Backup only, if the anti-stall code isn't enough | NOT TESTED |
 | Blue funnel | Old one, cut shorter. Robot is under 18 in | Measured by the team |
 
@@ -38,6 +39,16 @@ What we changed on the robot, in the code and in the 3D-printed parts. Newest en
 ---
 
 ## Dec 29, 2026
+
+### Shooter hood v4 (print)
+- Why: we printed v3 and it was too narrow. The pollen was squeezed hard at the bottom of the flywheel, but barely touched it higher up.
+- Wider: about half an inch in total, now 3.46 in outside. The bars are 3.5 in apart.
+- Screw slots: two new rows farther back and one farther forward. The old rows are still there.
+- New lip: it slides under the blue funnel and screws to it, so the two parts connect.
+- Floor: thinner and lower, so the pollen has about 0.15 in more room under the wheel.
+- The side plate changed to match, so the v3 plate can't be reused. There is also a small test piece to check the fit first.
+- A guess to check: the lip is made for a funnel 3 mm thick.
+- Status: NOT TESTED, not printed yet.
 
 ### `Dec 30 FAST DRIVE` code (code)
 - Top drive speed raised from 80% to 100%, because we want the robot to drive faster. That is up to 25% faster.
@@ -77,7 +88,7 @@ What we changed on the robot, in the code and in the 3D-printed parts. Newest en
 
 ### Final print set (print)
 - Two parts: the main hood (v3) and the plain side plate. Both started printing in Rapid PLA Plus.
-- Status: NOT TESTED on the robot yet.
+- Status: v3 was printed and didn't fit well. Replaced by v4 above.
 
 ## Dec 28, 2026
 
