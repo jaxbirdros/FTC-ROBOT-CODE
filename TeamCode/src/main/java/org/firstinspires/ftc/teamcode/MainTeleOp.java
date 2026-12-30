@@ -29,11 +29,11 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 @TeleOp(name = "Main TeleOp", group = "Competition")
 public class MainTeleOp extends LinearOpMode {
 
-    /** How fast slow mode is (0.4 = 40% speed). */
-    static final double SLOW_MODE_SPEED = 0.4;
+    /** How fast slow mode is (0.32 = 32% speed). */
+    static final double SLOW_MODE_SPEED = 0.32;
 
     /** Top drive speed (1.0 = full). Lower it if the robot is too fast to control. */
-    static final double MAX_DRIVE_SPEED = 0.8;
+    static final double MAX_DRIVE_SPEED = 1.0;
 
     @Override
     public void runOpMode() {
@@ -131,7 +131,7 @@ public class MainTeleOp extends LinearOpMode {
 
             // ----- SCREEN INFO -----
             // Shooter distance goes first so it's at the top of the Driver Hub.
-            telemetry.addLine("Code version: Dec 29 GATE");
+            telemetry.addLine("Code version: Dec 30 FAST DRIVE");
             telemetry.addLine("SHOOTER: " + distanceFeet[step] + " FT   "
                     + String.format("power %.2f", robot.shooterPower));
             telemetry.addLine("[" + distanceBar(step, distanceFeet) + "]   D-pad up = farther, down = closer");
