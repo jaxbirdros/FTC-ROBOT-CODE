@@ -156,9 +156,25 @@ What we changed on the robot, in the code and in the 3D-printed parts. Newest en
 
 ## Dec 17, 2026
 
-### First robot code (code)
+### New robot code (code)
 - One TeleOp and four parking autos (Red and Blue, Close and Far).
 - Ports: 0 right drive, 1 left drive, 2 intake, 3 shooter.
 
 ### Shooter v1 (print)
-- First design: 60 degree launch angle, side plates and a curved hood under the flywheel. Replaced the next day.
+- First version of the new shooter: 60 degree launch angle, side plates and a curved hood under the flywheel. Replaced the next day.
+
+## Before Dec 17, 2026
+
+These entries were added later from a summary of old chats. The dates are approximate, and this code is not in the repository.
+
+### Nov 14: tank drive code and autos (code)
+- `TetrixTankDrive.java` ran the tank drive, intake and shooter. There were also autos for leave and park.
+- Status: the intake and shooter had direction problems. The fix (v5) and the autos were not confirmed.
+
+### Nov 8: servo code and AprilTag scanner (code)
+- Servo code: servos moved with the gamepad. TESTED.
+- AprilTag scanner: NOT TESTED.
+
+### Sep 20 to 28: first servo code (code)
+- `to.java`, a servo program. The hub firmware was also updated from 1.7.0 to 1.8.2.
+- Status: the code built. Servo movement was not confirmed.
