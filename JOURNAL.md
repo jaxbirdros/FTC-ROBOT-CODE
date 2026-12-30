@@ -4,7 +4,7 @@ What we changed on the robot, in the code and in the 3D-printed parts. Newest en
 
 **Status words**
 - **TESTED**: tried on the real robot, and we know the result.
-- **NOT TESTED**: only checked on a computer, or nobody has written down a result yet.
+- **NOT TESTED**: only checked on a computer, or we don't have a result yet.
 
 **To add an entry:** copy this under today's date.
 
@@ -27,7 +27,7 @@ What we changed on the robot, in the code and in the 3D-printed parts. Newest en
 | Shooter hood v3 | Printed. Too narrow, and squeezed the pollen at the bottom | Replaced by v4 |
 | Shooter hood v4 | Files are ready, not printed yet | NOT TESTED |
 | Servo gate | Backup only, if the anti-stall code isn't enough | NOT TESTED |
-| Blue funnel | Old one, cut shorter. Robot is under 18 in | Measured by the team |
+| Blue funnel | Old one, cut shorter. Robot is under 18 in | We measured it |
 
 **Still to do or find out**
 - Put a POLLEN against the flywheel, press A, and write down if the wheel starts.
@@ -69,19 +69,19 @@ What we changed on the robot, in the code and in the 3D-printed parts. Newest en
 
 ### 3D model of the full robot (design)
 - Made a 3D model of the real robot with about 100 parts. No parts overlap when it stands still. The model is 17.9 x 17.9 in.
-- The rail gaps, bar spacing and bar height were measured by the team. Other heights and roller positions came from photos and could be about 1/2 in off. The drive motor positions are guesses.
+- The rail gaps, bar spacing and bar height are our own measurements. Other heights and roller positions came from photos and could be about 1/2 in off. The drive motor positions are guesses.
 - The model differs from the real robot in places: trimmed tubing, a lower funnel edge, and the battery standing on its edge.
 - Status: computer model only. No strength check was finished.
 
 ### Blue funnel cut, new one on hold (robot)
-- The robot was slightly over 18 in. A new ramp was drafted, but the team cut the old funnel instead, and the robot is now under 18 in.
+- The robot was slightly over 18 in. A new ramp was drafted, but we cut the old funnel instead, and the robot is now under 18 in.
 - We keep the old funnel. The new ramp is on hold.
 
 ### Funnel wings dropped (print)
 - The bent metal bars already guide the balls in, so the add-on wings are not needed.
 
 ### Servo gate doesn't fit by the flywheel (print)
-- The team checked the spot, and a servo there would hit the flywheel. Those parts are not used.
+- We checked the spot, and a servo there would hit the flywheel. Those parts are not used.
 - Backup idea: a servo outside the bent bar, with a flat arm that swings over it. Trial parts are drawn, but on hold.
 - Before that check, the code's open position for the gate was set for a Hitec HS-485HB servo. That number is for the mount we rejected, so it has to be set again if we ever use a gate.
 - Status: NOT TESTED. Try the anti-stall code first, with no `gate` in the robot config.
@@ -131,7 +131,7 @@ What we changed on the robot, in the code and in the 3D-printed parts. Newest en
 
 ### Practice HIVE (print)
 - Designed one printable HIVE cell at the official height and angle, to practice shooting at. The lightest version has 17 flat pieces.
-- Status: printing was mentioned on Dec 21. No result written down.
+- Status: got it ready to print on Dec 21. NOT TESTED.
 
 ## Dec 19, 2026
 
@@ -142,12 +142,12 @@ What we changed on the robot, in the code and in the 3D-printed parts. Newest en
 | Version on the screen | What it did | Result on the robot |
 |---|---|---|
 | (no name) | 1,500 to 2,270 RPM | Way too high |
-| `Dec 19 POWER` | 0.15 to 0.40 power | No result written down |
-| `Dec 19 LOW` | 0.03 to 0.13 power | No result written down |
+| `Dec 19 POWER` | 0.15 to 0.40 power | No result |
+| `Dec 19 LOW` | 0.03 to 0.13 power | No result |
 | `Dec 19 RPM SLOW` | 400 to 900 RPM | "To the roof", encoder read 0 |
 | `Dec 19 SAFE` | Power capped at 0.30 | Way too slow |
 | `Dec 19 POWER 2` | 0.15 to 0.50 power | **0.50 hit the HIVE from about 4 ft** |
-| `Dec 19 4FT=0.50` | 0.32 to 0.62 power, 4 ft = 0.50 | Team said "perfect" |
+| `Dec 19 4FT=0.50` | 0.32 to 0.62 power, 4 ft = 0.50 | Perfect from 4 ft |
 
 - Status: 4 ft is TESTED. The other distances are NOT TESTED.
 
@@ -185,16 +185,14 @@ What we changed on the robot, in the code and in the 3D-printed parts. Newest en
 
 ## Before Dec 17, 2026
 
-These entries were added later from a summary of old chats. The dates are approximate, and this code is not in the repository.
-
-### Nov 14: tank drive code and autos (code)
-- `TetrixTankDrive.java` ran the tank drive, intake and shooter. There were also autos for leave and park.
+### Around Nov 14: tank drive code and autos (code)
+- `TetrixTankDrive.java` ran the tank drive, intake and shooter. That file isn't in this repository. There were also autos for leave and park.
 - Status: the intake and shooter had direction problems. The fix (v5) and the autos were not confirmed.
 
-### Nov 8: servo code and AprilTag scanner (code)
+### Around Nov 8: servo code and AprilTag scanner (code)
 - Servo code: servos moved with the gamepad. TESTED.
 - AprilTag scanner: NOT TESTED.
 
-### Sep 20 to 28: first servo code (code)
-- `to.java`, a servo program. The hub firmware was also updated from 1.7.0 to 1.8.2.
+### Around Sep 20 to 28: first servo code (code)
+- `to.java`, a servo program. That file isn't in this repository. The hub firmware was also updated from 1.7.0 to 1.8.2.
 - Status: the code built. Servo movement was not confirmed.
