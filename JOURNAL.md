@@ -1,10 +1,10 @@
-# My robot journal
+# Robot journal
 
-What I changed on my robot, in the code and in the 3D prints. Newest is at the top.
+What changed on the robot, in the code and in the 3D prints. Newest is at the top.
 
-**TESTED** means I tried it on the real robot. **NOT TESTED** means I haven't yet.
+**TESTED** means it was tried on the real robot. **NOT TESTED** means it hasn't been yet.
 
-## Where my robot is now (Dec 29, 2026)
+## Where the robot is now (Dec 29, 2026)
 
 | Part | Now | Status |
 |---|---|---|
@@ -15,7 +15,7 @@ What I changed on my robot, in the code and in the 3D prints. Newest is at the t
 | Unjam when I press A | In the code | NOT TESTED |
 | Auto Right and Auto Left | Turn 90 degrees, drive straight, park | NOT TESTED |
 | Shooter hood v4 | Designed, not printed yet | NOT TESTED |
-| Size | Under 18 in after I cut the blue funnel | Measured |
+| Size | Under 18 in after cutting the blue funnel | Measured |
 
 **To do**
 - Print hood v4. Its lip is made for a funnel 3 mm thick, so measure the funnel first.
@@ -35,18 +35,18 @@ What I changed on my robot, in the code and in the 3D prints. Newest is at the t
 
 ### Shooter hood v4 (print)
 - I printed v3 and it was too narrow. It squeezed the pollen hard at the bottom of the flywheel and barely touched it higher up.
-- v4 is about half an inch wider, 3.46 in outside, to fit between my bars that are 3.5 in apart.
+- v4 is about half an inch wider, 3.46 in outside, to fit between the bars that are 3.5 in apart.
 - It has three more rows of screw slots, and a lip that slides under the blue funnel and screws to it.
 - The floor is thinner and lower, so the pollen gets about 0.15 in more room under the wheel.
 - NOT TESTED, not printed yet.
 
 ### Funnel and servo gate (robot)
-- My robot was a little over 18 in, so I cut the blue funnel. Now it's under 18 in.
-- I dropped the printed funnel wings, because the bent metal bars already guide the balls in.
+- The robot was a little over 18 in, so I cut the blue funnel. Now it's under 18 in.
+- Dropped the printed funnel wings, because the bent metal bars already guide the balls in.
 - A servo next to the flywheel would hit the wheel, so the servo gate is only a backup now.
 
 ### Full robot 3D model (design)
-- Made a 3D model of my whole robot, about 100 parts and 17.9 x 17.9 in. Some sizes came from photos and could be about 1/2 in off.
+- Made a 3D model of the whole robot, about 100 parts and 17.9 x 17.9 in. Some sizes came from photos and could be about 1/2 in off.
 - The flywheel may be spinning faster than it's made for, about 6,000 RPM at the 4 ft setting. That's an estimate, so wear safety glasses and stop if it wobbles.
 
 ## Dec 27 to 28, 2026
@@ -72,7 +72,7 @@ What I changed on my robot, in the code and in the 3D prints. Newest is at the t
 
 ### Found the right shooter power (code)
 - Every shot went way too high, even at low speeds. The encoder reads 0, so the motor ran at full power.
-- I switched to plain power, which doesn't need the encoder. **0.50 power hits the HIVE from about 4 ft. TESTED.**
+- Switched to plain power, which doesn't need the encoder. **0.50 power hits the HIVE from about 4 ft. TESTED.**
 
 | Version | Setting | What happened |
 |---|---|---|
@@ -83,7 +83,7 @@ What I changed on my robot, in the code and in the 3D prints. Newest is at the t
 | `Dec 19 4FT=0.50` | 0.32 to 0.62 power | Perfect from 4 ft |
 
 ### First drive test (robot, code)
-- The right drive motor (port 0) didn't move. It's probably a wire or plug, so I added **Motor Test** to run one motor at a time.
+- The right drive motor (port 0) didn't move. It's probably a wire or plug, so there is now a **Motor Test** to run one motor at a time.
 - Lowered the top drive speed to 80%, and made the D-pad pick the shooting distance.
 - Changed the four autos into two, **Auto Right** and **Auto Left**. NOT TESTED.
 
@@ -92,8 +92,8 @@ What I changed on my robot, in the code and in the 3D prints. Newest is at the t
 ### New code and shooter (code, print)
 - Wrote new driving code and parking autos. Ports: 0 right drive, 1 left drive, 2 intake, 3 shooter.
 - The code wouldn't build at first. The robot phone's clock was wrong, and the laptop's firewall was probably blocking it.
-- Designed a new shooter hood that bolts to my bars. The launch angle went from 60 to 70 degrees, because my shots are only 3 to 6 ft.
-- The first print was 1.5 in too wide. I fixed it in v1.6 and used that one at the scrimmage.
+- Designed a new shooter hood that bolts to the bars. The launch angle went from 60 to 70 degrees, because the shots are only 3 to 6 ft.
+- The first print was 1.5 in too wide. v1.6 fixed that and was used at the scrimmage.
 
 ## September to November 2026
 
@@ -101,4 +101,4 @@ This older code isn't in this repository.
 
 - **Around Nov 14:** wrote the first tank drive, intake, shooter and auto code (`TetrixTankDrive.java`). The intake and shooter had direction problems.
 - **Around Nov 8:** got servos moving with the gamepad. TESTED. Also wrote an AprilTag scanner. NOT TESTED.
-- **Around Sep 20 to 28:** wrote my first servo code (`to.java`) and updated the hub firmware from 1.7.0 to 1.8.2.
+- **Around Sep 20 to 28:** wrote the first servo code (`to.java`) and updated the hub firmware from 1.7.0 to 1.8.2.

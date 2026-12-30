@@ -1,6 +1,6 @@
-# My FTC robot code (BIOBUZZ 2026-27)
+# FTC robot code (BIOBUZZ 2026-27)
 
-This is the code for my robot: driving, intake, shooter and two parking autos. [JOURNAL.md](JOURNAL.md) says what I changed, when, and what I've tested.
+This is the code for the robot: driving, intake, shooter and two parking autos. [JOURNAL.md](JOURNAL.md) says what changed, when, and what has been tested.
 
 ## What's in here
 
@@ -85,7 +85,7 @@ The path is: turn 90 degrees in place (Auto Right turns right, Auto Left turns l
 
 1. **Drive direction** (`RobotHardware.java`): push the stick forward. If the robot goes backward or spins, swap `FORWARD`/`REVERSE` on `LEFT_DRIVE_DIRECTION` and `RIGHT_DRIVE_DIRECTION`.
 2. **Intake / shooter direction** (`RobotHardware.java`): flip if they spin the wrong way.
-3. **Shooter power** (`RobotHardware.java`, `POWER_SETTINGS`): the shooter's encoder reads 0 on my robot, so it uses plain power. The D-pad steps through 1 to 6 ft = 0.32 / 0.38 / 0.44 / 0.50 / 0.56 / 0.62 (4 ft = 0.50 is tested and hits the HIVE). Starts at 4 ft. Y/X nudge by 0.02, capped at 0.75 (`SHOOTER_MAX_POWER`). The top of the screen says `Code version: Dec 30 FAST DRIVE` when this version is running.
+3. **Shooter power** (`RobotHardware.java`, `POWER_SETTINGS`): the shooter's encoder reads 0 on the robot, so it uses plain power. The D-pad steps through 1 to 6 ft = 0.32 / 0.38 / 0.44 / 0.50 / 0.56 / 0.62 (4 ft = 0.50 is tested and hits the HIVE). Starts at 4 ft. Y/X nudge by 0.02, capped at 0.75 (`SHOOTER_MAX_POWER`). The top of the screen says `Code version: Dec 30 FAST DRIVE` when this version is running.
 4. **Auto times** (`ParkAutoBase.java`):
    * `FORWARD_FIRST_TIME`: optional scoot off the wall before turning (0 = none).
    * `TURN_TIME`: adjust until the turn is about 90 degrees.
@@ -98,4 +98,6 @@ Always check your Auto against the official rules in the BIOBUZZ Competition Man
 
 ## Collaborators
 
-<!-- Add each teammate's name, what they helped with, and a quote. -->
+| Name | What they helped with | Quote |
+|---|---|---|
+| | | |
