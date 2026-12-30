@@ -84,7 +84,7 @@ What we changed on the robot, in the code and in the 3D-printed parts. Newest en
 
 ## Dec 27, 2026
 
-### Problems from the competition (robot)
+### Problems from the scrimmage (robot)
 - A preloaded POLLEN touched the flywheel, and the motor was not strong enough to start.
 - The hood was hard to line up and had to be taped on. The seam in the middle of the floor rode up and made a bump. The size and the screw mounting were fine.
 
@@ -152,7 +152,7 @@ What we changed on the robot, in the code and in the 3D-printed parts. Newest en
 - Launch angle went from 60 to 65 to 70 degrees, because shots are only about 3 to 6 ft.
 - Split into left and right halves so it prints with no supports.
 - The first test print was 1.5 in too wide and its flat floor was 1 in too long. v1.6 fixed both (77 mm wide, POLLEN only).
-- Status: v1.6 was used at the competition. See Dec 27 for the problems.
+- Status: v1.6 was used at the scrimmage. See Dec 27 for the problems.
 
 ## Dec 17, 2026
 
