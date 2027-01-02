@@ -4,20 +4,22 @@ What changed on the robot, in the code and in the 3D prints. Newest is at the to
 
 **TESTED** means it was tried on the real robot. **NOT TESTED** means it hasn't been yet.
 
-## Where the robot is now (Dec 29, 2026)
+## Where the robot is now (Jan 2, 2027)
 
 | Part | Now | Status |
 |---|---|---|
-| Code | `Dec 30 FAST DRIVE` on the driver screen | NOT TESTED |
+| Code | `Jan 2 SERVO GATE` on the driver screen | NOT TESTED |
 | Top drive speed | 100%, was 80% | NOT TESTED |
 | 4 ft shot | 0.50 power | TESTED, hits the HIVE |
 | Other shots, 1 to 6 ft | 0.32 to 0.62 power | NOT TESTED |
 | Unjam when I press A | In the code | NOT TESTED |
+| Servo gate | Being mounted, positions not set yet | NOT TESTED |
 | Auto Right and Auto Left | Turn 90 degrees, drive straight, park | NOT TESTED |
 | Shooter hood v4 | Designed, not printed yet | NOT TESTED |
 | Size | Under 18 in after cutting the blue funnel | Measured |
 
 **To do**
+- Run **Gate Setup** to save the gate's closed and open positions.
 - Print hood v4. Its lip is made for a funnel 3 mm thick, so measure the funnel first.
 - Put a POLLEN against the flywheel, press A, and see if the wheel starts.
 - Check that a POLLEN rolls up the funnel with the robot on the floor.
@@ -25,6 +27,16 @@ What changed on the robot, in the code and in the 3D prints. Newest is at the to
 - Find out why the shooter's encoder reads 0, and check the right drive motor (port 0).
 
 ---
+
+## Jan 2, 2027
+
+### Servo gate (robot, code)
+- The servo gate is back in. It sits outside the bent bar by the second tubing roller, and the arm swings sideways over the ramp to hold a POLLEN off the flywheel.
+- The servo had no horn, so I found a round one that fits and drilled the printed arm to screw onto it.
+- New **Gate Setup** program: swing the arm with the D-pad, press X to save closed and Y to save open. The positions stay on the robot, so there are no numbers to type in.
+- Until both positions are saved, the code ignores the gate and backs the ball away from the wheel like before. The old guessed positions are gone, because they were for a different mount.
+- When shooting, the intake now waits 0.35 s for the arm to swing open, so a ball isn't pushing on it.
+- Version: `Jan 2 SERVO GATE`. NOT TESTED.
 
 ## Dec 29, 2026
 

@@ -24,7 +24,8 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
  * When you press A, the wheel and intake back up for a moment to push the ball
  * off the wheel, then the wheel speeds up. The right trigger won't feed a ball
  * until the screen says READY (about 3 seconds). With the gate servo, the balls
- * wait at the gate instead, so the wheel doesn't need to back up first.
+ * wait at the gate instead, so the wheel doesn't need to back up first. Run
+ * "Gate Setup" once before using the gate. Until then the gate is ignored.
  */
 @TeleOp(name = "Main TeleOp", group = "Competition")
 public class MainTeleOp extends LinearOpMode {
@@ -85,14 +86,19 @@ public class MainTeleOp extends LinearOpMode {
             // While the shooter is speeding up, don't push a ball into the wheel.
             // (With a gate it's OK, because the gate stops the ball.)
             boolean okToFeed = robot.hasGate() || !robot.shooterIsOn || robot.shooterIsReady();
+            boolean shootNow = wantsFeed && robot.shooterIsReady();
 
             // GATE: open only while you hold the trigger AND the wheel is up to
             // speed, or while backing a jammed ball out. Closed all other times.
-            if ((wantsFeed && robot.shooterIsReady()) || robot.shooterIsClearing()) {
+            if (shootNow || robot.shooterIsClearing()) {
                 robot.gateOpen();
             } else {
                 robot.gateClose();
             }
+
+            // Stop the intake for a moment while the arm swings open, so a ball
+            // isn't pushing on the arm.
+            if (shootNow && robot.hasGate() && !robot.gateIsOutOfTheWay()) okToFeed = false;
 
             if (robot.shooterIsClearing()) {
                 robot.intakeOut();
@@ -131,7 +137,7 @@ public class MainTeleOp extends LinearOpMode {
 
             // ----- SCREEN INFO -----
             // Shooter distance goes first so it's at the top of the Driver Hub.
-            telemetry.addLine("Code version: Dec 30 FAST DRIVE");
+            telemetry.addLine("Code version: Jan 2 SERVO GATE");
             telemetry.addLine("SHOOTER: " + distanceFeet[step] + " FT   "
                     + String.format("power %.2f", robot.shooterPower));
             telemetry.addLine("[" + distanceBar(step, distanceFeet) + "]   D-pad up = farther, down = closer");
@@ -142,7 +148,8 @@ public class MainTeleOp extends LinearOpMode {
             telemetry.addData("Slow mode", gamepad1.left_bumper ? "ON" : "off");
             telemetry.addData("Shooter", robot.shooterIsReady() ? "READY, shoot!"
                     : robot.shooterIsOn ? "speeding up, wait..." : "off");
-            telemetry.addData("Gate", robot.hasGate() ? "connected" : "no \"gate\" servo in config");
+            telemetry.addData("Gate", robot.hasGate() ? "working"
+                    : robot.gate != null ? "NOT SET, run Gate Setup" : "no \"gate\" servo in config");
             telemetry.addData("Shooter power (max " + RobotHardware.SHOOTER_MAX_POWER + ")", "%.2f",
                     robot.shooterPower);
             telemetry.update();

@@ -6,6 +6,11 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
+import com.qualcomm.robotcore.util.ReadWriteFile;
+
+import org.firstinspires.ftc.robotcore.internal.system.AppUtil;
+
+import java.io.File;
 
 /**
  * RobotHardware
@@ -21,7 +26,8 @@ import com.qualcomm.robotcore.util.ElapsedTime;
  *   Port 3  ->  "shooter"      shooter (AndyMark 6000 RPM motor)
  *
  * SERVO PORT (optional):
- *   Servo port 0  ->  "gate"   peg that holds pollen off the shooter wheel
+ *   Servo port 0  ->  "gate"   arm that swings sideways over the ramp and
+ *                              holds pollen off the shooter wheel
  *   If there is no "gate" in the config, the code still works without it.
  *
  * The code finds motors by NAME, not by port number, so the names in the
@@ -85,12 +91,21 @@ public class RobotHardware {
     public static final double HOLD_BACK_POWER = 0.15;
 
     // ---------------------------------------------------------------
-    //  GATE SERVO  (0.0 to 1.0)
-    //  GUESSES! Run "Motor Test" and use D-pad up/down to find the two
-    //  right numbers for your servo, then type them here.
+    //  GATE SERVO  (Hitec HS-485HB, positions go from 0.0 to 1.0)
+    //  The closed and open positions are NOT typed in here. Run the
+    //  "Gate Setup" OpMode: it finds them and saves them on the robot.
+    //  Until that is done, the gate is ignored and the servo never moves.
     // ---------------------------------------------------------------
-    public static final double GATE_CLOSED = 0.50;  // peg up, blocks the ball
-    public static final double GATE_OPEN   = 0.24;  // peg swung up, out of the way (Hitec HS-485HB)
+    /** The servo is never sent past these, so it can't push on its end stops. */
+    public static final double GATE_LOWEST  = 0.10;
+    public static final double GATE_HIGHEST = 0.90;
+
+    /** Seconds the arm gets to swing out of the way before the intake pushes
+     *  a ball through. GUESS: raise it if the ball hits the arm. */
+    public static final double GATE_MOVE_TIME = 0.35;
+
+    /** The file on the robot that holds the two saved positions. */
+    private static final String GATE_FILE = "gate_positions.txt";
 
     /** Leave at 1.0 with the sprockets that were on the robot Dec 28.
      *  After changing the WHEEL sprocket from 16 to 24 teeth, set this to 1.5.
@@ -117,6 +132,12 @@ public class RobotHardware {
     private final ElapsedTime shooterTimer = new ElapsedTime();
     private double clearTime = CLEAR_TIME;   // 0 when there is no ball to back away
 
+    /** Saved gate positions. NaN means "not saved yet". */
+    public double gateClosedPosition = Double.NaN;
+    public double gateOpenPosition   = Double.NaN;
+    private boolean gateIsOpen = false;
+    private final ElapsedTime gateTimer = new ElapsedTime();
+
     /** Call this once at the start of every OpMode. */
     public void init(HardwareMap hardwareMap) {
         rightDrive = hardwareMap.get(DcMotor.class,   "rightDrive"); // port 0
@@ -125,6 +146,7 @@ public class RobotHardware {
         shooter    = hardwareMap.get(DcMotorEx.class, "shooter");    // port 3
 
         gate       = hardwareMap.tryGet(Servo.class,  "gate");       // servo port 0, optional
+        loadGatePositions();
 
         leftDrive.setDirection(LEFT_DRIVE_DIRECTION);
         rightDrive.setDirection(RIGHT_DRIVE_DIRECTION);
@@ -216,9 +238,59 @@ public class RobotHardware {
     /** Turn the wheel slowly backward so rolling balls stay off it. */
     public void shooterHoldBack() { shooter.setPower(hasGate() ? 0 : -HOLD_BACK_POWER); }
 
-    public boolean hasGate() { return gate != null; }
-    public void gateClose()  { if (hasGate()) gate.setPosition(GATE_CLOSED); }
-    public void gateOpen()   { if (hasGate()) gate.setPosition(GATE_OPEN); }
+    // ---------------------------------------------------------------
+    //  GATE COMMANDS
+    // ---------------------------------------------------------------
+
+    /** True if the servo is in the config AND Gate Setup has been done. */
+    public boolean hasGate() { return gate != null && gateIsSetUp(); }
+
+    /** True if both positions are saved and they aren't the same spot. */
+    public boolean gateIsSetUp() {
+        return Math.abs(gateOpenPosition - gateClosedPosition) > 0.05;  // false if either is NaN
+    }
+
+    public void gateClose() {
+        if (!hasGate()) return;
+        gateIsOpen = false;
+        gate.setPosition(gateClosedPosition);
+    }
+
+    public void gateOpen() {
+        if (!hasGate()) return;
+        if (!gateIsOpen) gateTimer.reset();   // the arm starts swinging now
+        gateIsOpen = true;
+        gate.setPosition(gateOpenPosition);
+    }
+
+    /** True once the arm has had time to swing out of the way. */
+    public boolean gateIsOutOfTheWay() {
+        return gateIsOpen && gateTimer.seconds() > GATE_MOVE_TIME;
+    }
+
+    /** Save both positions on the robot, then read them back to check. */
+    public void saveGatePositions(double closed, double open) {
+        ReadWriteFile.writeFile(gateFile(), closed + "," + open);
+        loadGatePositions();
+    }
+
+    /** Read the saved positions. Both become NaN if there is nothing saved. */
+    public void loadGatePositions() {
+        gateClosedPosition = Double.NaN;
+        gateOpenPosition   = Double.NaN;
+        if (!gateFile().exists()) return;
+        try {
+            String[] parts = ReadWriteFile.readFile(gateFile()).trim().split(",");
+            double closed = Double.parseDouble(parts[0]);
+            double open   = Double.parseDouble(parts[1]);
+            gateClosedPosition = clamp(closed, GATE_LOWEST, GATE_HIGHEST);
+            gateOpenPosition   = clamp(open,   GATE_LOWEST, GATE_HIGHEST);
+        } catch (RuntimeException e) {
+            // The file is damaged, so act like nothing is saved.
+        }
+    }
+
+    private File gateFile() { return AppUtil.getInstance().getSettingsFile(GATE_FILE); }
 
     /** Fully stop the wheel (no power at all). */
     public void shooterOff() {
@@ -237,7 +309,7 @@ public class RobotHardware {
         shooterOff();
     }
 
-    private static double clamp(double v, double lo, double hi) {
+    public static double clamp(double v, double lo, double hi) {
         return Math.max(lo, Math.min(hi, v));
     }
 }

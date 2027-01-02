@@ -9,6 +9,7 @@ This is the code for the robot: driving, intake, shooter and two parking autos. 
 | `RobotHardware.java` | All motor setup in one place. Change directions and speeds here. |
 | `MainTeleOp.java` | Driver-controlled code: drive, intake, shooter. |
 | `MotorTest.java` | Runs one motor at a time, to find a motor or wire that isn't working. |
+| `GateSetup.java` | Finds the gate servo's closed and open positions and saves them. |
 | `ParkAutoBase.java` | The shared park plan both Autos use. Tune times here. |
 | `AutoRight.java` | "Auto Right": turns **right**, then drives straight to park. |
 | `AutoLeft.java` | "Auto Left": turns **left**, then drives straight to park. |
@@ -28,7 +29,7 @@ If the left stick only moves the left wheels, and turning makes the left wheels 
 
 ## 1. Put the files in your project
 
-Copy the 6 `.java` files into your FTC project at
+Copy the 7 `.java` files into your FTC project at
 `TeamCode/src/main/java/org/firstinspires/ftc/teamcode/`
 (the same folder as the sample OpModes). Then build and install with Android Studio.
 
@@ -62,9 +63,18 @@ Set port 3's motor type to match your 6000 RPM motor (for example "goBILDA 5203 
 
 When you press A, the wheel and intake back up for 0.3 s to push the ball off the wheel, the wheel gets full power for 0.4 s, then it goes to the distance power. The right trigger won't feed until the screen says `READY` (about 3 seconds).
 
-**With the gate servo** (name it `gate`, servo port 0): balls wait at the gate. Hold the right trigger, and the gate opens by itself once the screen says `READY`. Let go and it closes. Without a `gate` in the config the code works as described above.
+**With the gate servo:** balls wait at the gate. Hold the right trigger, and once the screen says `READY` the gate swings open and the intake pushes the ball through. Let go and it closes.
 
-To set it up, run **Motor Test**, press D-pad up/down to move the servo, and write down the number for "peg blocks the ball" and "peg swung up out of the way". Type them into `GATE_CLOSED` and `GATE_OPEN` in `RobotHardware.java`.
+**Setting up the gate** (once, takes a few minutes):
+
+1. Plug the servo into **servo port 0**. In the config, go to **Servos** and name port 0 `gate`, type `Servo`.
+2. Take the horn and arm off the servo. Run **Gate Setup** and press PLAY. The servo turns to the middle.
+3. Push the horn on so the arm points straight along the bent bar, toward the flywheel. Put the horn screw in.
+4. Hold D-pad up or down until the arm blocks the ball. Press **X** to save closed.
+5. Hold the D-pad the other way until the arm is clear of the ball. Press **Y** to save open.
+6. Hold **A** and **B** to check both spots. If the servo buzzes, it's pushing on something, so move it back a little and save again.
+
+The positions are saved on the robot phone, so there is nothing to type and nothing to rebuild. Until both are saved, the gate is ignored and the code works as if there were no servo. Do the setup again if the horn comes off or the robot phone is swapped.
 
 Without a gate, while the shooter is off, and while the Autos drive, the wheel turns slowly backward so a rolling POLLEN can't wedge under it. The numbers are in the ANTI-STALL part of `RobotHardware.java`. They are guesses until tested. Set `HOLD_BACK_POWER` to 0 to turn the slow backward spin off.
 
@@ -85,7 +95,7 @@ The path is: turn 90 degrees in place (Auto Right turns right, Auto Left turns l
 
 1. **Drive direction** (`RobotHardware.java`): push the stick forward. If the robot goes backward or spins, swap `FORWARD`/`REVERSE` on `LEFT_DRIVE_DIRECTION` and `RIGHT_DRIVE_DIRECTION`.
 2. **Intake / shooter direction** (`RobotHardware.java`): flip if they spin the wrong way.
-3. **Shooter power** (`RobotHardware.java`, `POWER_SETTINGS`): the shooter's encoder reads 0 on the robot, so it uses plain power. The D-pad steps through 1 to 6 ft = 0.32 / 0.38 / 0.44 / 0.50 / 0.56 / 0.62 (4 ft = 0.50 is tested and hits the HIVE). Starts at 4 ft. Y/X nudge by 0.02, capped at 0.75 (`SHOOTER_MAX_POWER`). The top of the screen says `Code version: Dec 30 FAST DRIVE` when this version is running.
+3. **Shooter power** (`RobotHardware.java`, `POWER_SETTINGS`): the shooter's encoder reads 0 on the robot, so it uses plain power. The D-pad steps through 1 to 6 ft = 0.32 / 0.38 / 0.44 / 0.50 / 0.56 / 0.62 (4 ft = 0.50 is tested and hits the HIVE). Starts at 4 ft. Y/X nudge by 0.02, capped at 0.75 (`SHOOTER_MAX_POWER`). The top of the screen says `Code version: Jan 2 SERVO GATE` when this version is running.
 4. **Auto times** (`ParkAutoBase.java`):
    * `FORWARD_FIRST_TIME`: optional scoot off the wall before turning (0 = none).
    * `TURN_TIME`: adjust until the turn is about 90 degrees.

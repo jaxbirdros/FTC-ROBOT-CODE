@@ -15,10 +15,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
  *   Hold X  ->  port 2  intake
  *   Hold Y  ->  port 3  shooter
  *   Hold the LEFT BUMPER too to run it backward.
- *   D-pad UP / DOWN  ->  move the gate servo a little at a time.
- *       Write down the number on the screen when the peg blocks the ball
- *       (GATE_CLOSED) and when it is swung up clear of the ball (GATE_OPEN),
- *       then type both into RobotHardware.java.
+ * (The gate servo has its own OpMode, "Gate Setup".)
  *
  * The screen shows the power sent and the encoder count for each motor.
  * If the power says 0.50 but the motor doesn't move or make any sound,
@@ -36,9 +33,6 @@ public class MotorTest extends LinearOpMode {
         // Plain power for the test, even for the shooter.
         robot.shooter.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
-        double gatePosition = 0.5;     // middle of the servo's travel
-        boolean dpadWasPressed = false;
-
         telemetry.addLine("Wheels off the ground! Then press PLAY.");
         telemetry.update();
         waitForStart();
@@ -50,18 +44,6 @@ public class MotorTest extends LinearOpMode {
             robot.leftDrive.setPower(gamepad1.b ? p : 0);
             robot.intake.setPower(gamepad1.x ? p : 0);
             robot.shooter.setPower(gamepad1.y ? p : 0);
-
-            // Gate servo: one small step per D-pad press
-            boolean dpadPressed = gamepad1.dpad_up || gamepad1.dpad_down;
-            if (robot.hasGate()) {
-                if (dpadPressed && !dpadWasPressed) {
-                    gatePosition += gamepad1.dpad_up ? 0.02 : -0.02;
-                    gatePosition = Math.max(0, Math.min(1, gatePosition));
-                }
-                robot.gate.setPosition(gatePosition);
-                telemetry.addData("Gate servo (D-pad up/down)", "%.2f", gatePosition);
-            }
-            dpadWasPressed = dpadPressed;
 
             telemetry.addLine("A=port0 right  B=port1 left  X=port2 intake  Y=port3 shooter");
             show("Port 0 rightDrive", robot.rightDrive);
